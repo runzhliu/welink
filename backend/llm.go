@@ -225,6 +225,14 @@ func defaultsFor(p *llmConfig) {
 		if p.model == "" {
 			p.model = "openai/gpt-6-astra"
 		}
+	case "aimlapi":
+		// AI/ML API，OpenAI 兼容聚合网关；型号需带厂商前缀
+		if p.baseURL == "" {
+			p.baseURL = "https://api.aimlapi.com/v1"
+		}
+		if p.model == "" {
+			p.model = "deepseek/deepseek-v4-pro"
+		}
 	case "mistral":
 		if p.baseURL == "" {
 			p.baseURL = "https://api.mistral.ai/v1"
