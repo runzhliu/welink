@@ -23,6 +23,7 @@ export const PROVIDERS = [
   { value: 'hunyuan',     label: '腾讯混元', defaultURL: 'https://api.hunyuan.cloud.tencent.com/v1', defaultModel: 'hunyuan-turbos-latest', keyUrl: 'https://console.cloud.tencent.com/hunyuan/api-key', usageUrl: 'https://console.cloud.tencent.com/expense/bill/overview' },
   { value: 'qianfan',     label: '百度千帆（文心一言）', defaultURL: 'https://qianfan.baidubce.com/v2', defaultModel: 'ernie-5.1', keyUrl: 'https://console.bce.baidu.com/iam/#/iam/apikey/list', usageUrl: 'https://console.bce.baidu.com/billing/#/billing/usage' },
   { value: 'openrouter',  label: 'OpenRouter', defaultURL: 'https://openrouter.ai/api/v1', defaultModel: 'openai/gpt-6-astra', keyUrl: 'https://openrouter.ai/keys', usageUrl: 'https://openrouter.ai/activity' },
+  { value: 'aimlapi',     label: 'AI/ML API', defaultURL: 'https://api.aimlapi.com/v1', defaultModel: 'deepseek/deepseek-v4-pro', keyUrl: 'https://aimlapi.com/app/keys', usageUrl: 'https://aimlapi.com/app/billing' },
   { value: 'mistral',     label: 'Mistral AI', defaultURL: 'https://api.mistral.ai/v1', defaultModel: 'mistral-large-latest', keyUrl: 'https://console.mistral.ai/api-keys', usageUrl: 'https://console.mistral.ai/usage' },
   { value: 'groq',        label: 'Groq', defaultURL: 'https://api.groq.com/openai/v1', defaultModel: 'openai/gpt-oss-120b', keyUrl: 'https://console.groq.com/keys', usageUrl: 'https://console.groq.com/settings/billing' },
   { value: 'together',    label: 'Together AI', defaultURL: 'https://api.together.xyz/v1', defaultModel: 'deepseek-ai/DeepSeek-V4-Pro-0813', keyUrl: 'https://api.together.ai/settings/api-keys', usageUrl: 'https://api.together.ai/settings/billing' },
@@ -74,6 +75,7 @@ const MODEL_CONTEXT_WINDOWS: Record<string, number> = {
   'anthropic.claude-opus-5-5': 1000000,
   'qwen3.8-max': 1000000,
   'deepseek-ai/DeepSeek-V4-Pro-0813': 1048576,
+  'deepseek/deepseek-v4-pro': 1000000,
 };
 
 export function getModelContextWindow(provider: string, model = ''): number | undefined {

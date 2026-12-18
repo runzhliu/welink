@@ -346,6 +346,7 @@ LLM 批量阅读聊天记录，自动提炼关键事实（人名、事件、情�
 | 腾讯混元 | Hunyuan-turbo / pro 等 |
 | 百度千帆（文心一言） | ERNIE-4.0 系列，OpenAI 兼容端点 |
 | OpenRouter | 一个 Key 接入 300+ 模型的聚合网关 |
+| AI/ML API | OpenAI 兼容聚合网关，默认 `deepseek/deepseek-v4-pro` |
 | Mistral AI | mistral-large / codestral 等 |
 | Groq | LPU 极速推理，Llama / Mixtral 等开源模型 |
 | Together AI | 开源模型托管，价格友好 |

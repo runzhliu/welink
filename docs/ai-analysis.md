@@ -125,6 +125,7 @@ WeLink 可连接用户自行部署的 OpenAI 兼容 Antigravity 网关，使用�
 | `claude` | Anthropic Claude（直接 API） | `claude-opus-5-5` |
 | `qwen` | 通义千问（DashScope） | `qwen3.8-max` |
 | `openrouter` | OpenRouter | `openai/gpt-6-astra` |
+| `aimlapi` | AI/ML API（OpenAI 兼容聚合网关） | `deepseek/deepseek-v4-pro` |
 | `together` | Together AI | `deepseek-ai/DeepSeek-V4-Pro-0813` |
 | `azure` | Azure OpenAI | 用户填写部署名称，无通用默认值 |
 | `ollama` | 本地 Ollama | `llama3.3` |
@@ -144,6 +145,7 @@ WeLink 可连接用户自行部署的 OpenAI 兼容 Antigravity 网关，使用�
 - [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing/)：`deepseek-v4-pro` 仍是当前 Pro 的滚动型号，继续保留。
 - [豆包模型发布公告](https://console.volcengine.com/ark/region:cn-beijing/docs/model-release-announcement)、[Kimi K3](https://platform.kimi.com/docs/guide/kimi-k3-quickstart)、[GLM-5.3](https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3)、[Grok](https://docs.x.ai/developers/models)、[MiniMax](https://platform.minimax.io/docs/api-reference/text-openai-api)、[千问](https://help.aliyun.com/zh/model-studio/qwen3-8-max)：使用各平台已列出的正式 API 型号。MiniMax M3.1 Flash 始终思考，可调节强度；推理增量从 `reasoning_content` 单独展示。
 - [Together 型号列表](https://docs.together.ai/docs/serverless/models)和 [OpenRouter GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra)：按托管平台核实完整 Model ID，避免直接套用原厂名称。
+- [AI/ML API 模型列表](https://api.aimlapi.com/v1/models?include=all)：默认 `deepseek/deepseek-v4-pro`（`type=openai/chat-completions`，支持流式与推理），其他型号填写列表中的完整 ID（带厂商前缀）。API Key 在 [aimlapi.com/app/keys](https://aimlapi.com/app/keys) 创建。
 
 连接测试使用与实际对话相同的协议、推理档位和 Ollama 设置。Claude/Mantle 走原生 Messages SSE；空响应与流内错误不会再报告连接成功。未核实有合适替代项的平台继续保留已有型号或滚动别名；Ollama 仍由用户安装本地模型。
 
@@ -527,6 +529,7 @@ estimated_tokens = msgCount × 15 + 500
 | claude / bedrock Mantle | 1,000,000 | 800,000 |
 | minimax / minimax-cn / qwen | 1,000,000 | 800,000 |
 | together | 1,048,576 | 838,861 |
+| aimlapi | 1,000,000 | 800,000 |
 | ollama / custom | 8,000 | 6,400 |
 
 估算超出上限时，前端展示"将自动分段摘要"提示，用户可提前缩短时间范围。
